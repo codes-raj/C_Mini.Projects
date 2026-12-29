@@ -1,0 +1,33 @@
+#include<stdio.h>
+#include<math.h>
+
+int main(){
+
+    int choice=0;
+    float pounds=0.00f;
+    float kilograms=0.00f;
+
+    printf("Welcome to the weight converter!\n");
+    printf("1. Convert pounds to kilograms\n");
+    printf("2. Convert kilograms to pounds\n");
+    printf("Enter your choice: ");
+    scanf("%d", &choice);
+
+    if(choice==1){
+        printf("Enter weight in pounds: ");
+        scanf("%f",&pounds);
+        kilograms=pounds/2.20462262;
+        printf("%.2f pounds is equal to %.2f kilograms\n",pounds,kilograms);
+    }
+    else if(choice==2){
+        printf("Enter weight in kilograms: ");
+        scanf("%f",&kilograms);
+        pounds=kilograms*2.20462262;
+        printf("%.2f kilograms is equal to %.2f pounds\n",kilograms,pounds);
+    }
+    else{
+        printf("Invalid choice!\n");
+    }
+
+    return 0;
+}
