@@ -1,0 +1,38 @@
+#include<stdio.h>
+#include<strings.h>
+
+int main(){
+
+    char adjective1[100]="";
+    char noun[100]="";
+    char verb[100]="";
+    char adjective2[100]="";
+    char adjective3[100]="";
+
+    printf("Enter an adjective:\n");
+    fgets(adjective1, sizeof(adjective1), stdin);
+    adjective1[strlen(adjective1)-1]='\0';
+
+    printf("Enter a noun ( animal or person ):\n");
+    fgets(noun, sizeof(noun), stdin);
+    noun[strlen(noun)-1]='\0';
+
+    printf("Enter a verb ( ending with -ing ): \n");
+    fgets(verb, sizeof(verb), stdin);
+    verb[strlen(verb)-1]='\0';
+
+    printf("Enter another adjective:\n");
+    fgets(adjective2, sizeof(adjective2), stdin);
+    adjective2[strlen(adjective2)-1]='\0';
+
+    printf("Enter one more adjective:\n");
+    fgets(adjective3, sizeof(adjective3), stdin);
+    adjective3[strlen(adjective3)-1]='\0';
+
+    printf("Today I saw a %s banana .\n",adjective1);
+    printf("Then %s decided to jump into the sun while %s the surface of the moon .\n",noun,verb);
+    printf("But the %s space jesus did not let the  %s man dig up the grave of frankelstein monster.\n",adjective2, adjective3);
+
+
+    return 0;
+}
