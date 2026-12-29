@@ -41,17 +41,5 @@ This repository contains mini projects created while learning C programming from
 - Apply theoretical concepts through practical projects.
 - Build a strong foundation for future projects.
 
-## How to Run
-1. Clone or download this repository.
-2. Open the desired project folder.
-3. Compile the C file using GCC.
-
-   gcc main.c -o main
-
-4. Run the executable.
-
-   ./main
-
-
 ## Author
-Raj
+codes-raj
