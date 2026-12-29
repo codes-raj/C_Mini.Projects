@@ -1,0 +1,41 @@
+#include<stdio.h>
+#include<stdlib.h>
+#include<time.h>
+
+int main(){
+
+    srand(time(NULL));
+
+    int guess=0;
+    int tries=0;
+    int min=0;
+    int max=0;
+
+    printf("*** Welcome to the Number Guessing Game! ***\n");
+
+    printf("Enter the minimum number: ");
+    scanf("%d",&min);
+
+    printf("Enter the maximum number: ");
+    scanf("%d",&max);
+
+    int randomNum=(rand() % (max - min + 1)) + min ;
+
+    while(guess!=randomNum){
+        printf("Guess a number between %d and %d: ",min,max);
+        scanf("%d",&guess);
+        tries++;
+
+        if(guess<randomNum){
+            printf("TOO LOW! TRY AGAIN .\n");
+        }else if(guess>randomNum){
+            printf("TOO HIGH! TRY AGAIN.\n");
+        }else{
+            printf("CORRECT!!!");
+        }
+    }
+
+    printf("CONGRATULATIONS! YOU GUESSED THE NUMBER %d IN %d TRIES.\n",randomNum,tries);
+
+    return 0;
+}
