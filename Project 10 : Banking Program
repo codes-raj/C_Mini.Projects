@@ -1,0 +1,82 @@
+#include <stdio.h>
+
+void checkBalance(float balance);
+float depositFunds(float balance);
+float withdrawFunds(float balance);
+
+int main(void) {
+    printf("Welcome to the ATM!\n");
+
+    int choice = 0;
+    float balance = 0.00f;
+
+    do {
+        printf("\nPlease select an option:\n");
+        printf("1. Check Balance\n");
+        printf("2. Deposit Funds\n");
+        printf("3. Withdraw Funds\n");
+        printf("4. Exit\n\n");
+
+        if (scanf("%d", &choice) != 1) return 1;
+
+        switch (choice) {
+            case 1:
+                checkBalance(balance);
+                break;
+            case 2:
+                balance = depositFunds(balance);
+                break;
+            case 3:
+                balance = withdrawFunds(balance);
+                break;
+            case 4:
+                printf("Thank you for using the ATM. Goodbye!\n");
+                break;
+            default:
+                printf("Invalid option. Please try again.\n");
+        }
+    } while (choice != 4);
+
+    return 0;
+}
+
+void checkBalance(float balance) {
+    printf("Your balance is $%.2f\n", balance);
+}
+
+float depositFunds(float balance) {
+    float amount;
+
+    printf("Enter the amount to deposit: $");
+    if (scanf("%f", &amount) != 1) return balance;
+
+    if (amount <= 0) {
+        printf("Invalid amount.\n");
+        return balance;
+    }
+
+    balance += amount;
+    printf("You deposited $%.2f. New balance: $%.2f\n",
+           amount, balance);
+
+    return balance;
+}
+
+float withdrawFunds(float balance) {
+    float amount;
+
+    printf("Enter the amount to withdraw: $");
+    if (scanf("%f", &amount) != 1) return balance;
+
+    if (amount <= 0) {
+        printf("Invalid amount.\n");
+    } else if (amount > balance) {
+        printf("Insufficient funds. Balance: $%.2f\n", balance);
+    } else {
+        balance -= amount;
+        printf("You withdrew $%.2f. New balance: $%.2f\n",
+               amount, balance);
+    }
+
+    return balance;
+}
