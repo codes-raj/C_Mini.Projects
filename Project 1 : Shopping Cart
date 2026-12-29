@@ -1,9 +1,6 @@
 #include<stdio.h>
 #include<strings.h>
 
-// Shopping Cart Program 
-
-
 int main(){
 
     char item[100]="";
